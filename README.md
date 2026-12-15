@@ -51,7 +51,13 @@ When the application is running:
 
 ### How to Run Locally (Without Docker)
 1. Ensure MySQL Server is running with database `library_db`.
-2. Configure credentials in `src/main/resources/application.properties`.
+2. Set your database credentials as environment variables (they are not stored in the repo):
+   ```bash
+   export SPRING_DATASOURCE_USERNAME=root
+   export SPRING_DATASOURCE_PASSWORD=your_mysql_password
+   # optional: export SPRING_DATASOURCE_URL=jdbc:mysql://localhost:3306/library_db
+   ```
+   On Windows PowerShell: `$env:SPRING_DATASOURCE_PASSWORD="your_mysql_password"`
 3. Run the application:
    ```bash
    ./mvnw spring-boot:run
